@@ -1,6 +1,6 @@
 name: Template smoke
 
-# Proves a repo made from this template builds after scripts/init-repo.sh runs on it (spec 2, §7).
+# Proves a repo made from this template builds after scripts/init-repo.sh runs on it.
 # The init script deletes this file from generated repos.
 on:
   push:
