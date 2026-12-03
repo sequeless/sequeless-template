@@ -6,7 +6,7 @@ Requires JDK 25. The Maven wrapper (`./mvnw`) is committed, so no local Maven in
 The devcontainer (`.devcontainer/`) provides a ready JDK 25 toolchain.
 
 Library modules build with `--release 21` through the `sequeless-build` parent. The build JDK is
-always 25 (#17 §1). Maven reads the `github` package registry, so a read token is needed:
+always 25 ([sequeless/sequeless-prototype#17](https://github.com/sequeless/sequeless-prototype/issues/17)). Maven reads the `github` package registry, so a read token is needed:
 
 ```bash
 export PACKAGES_READ_TOKEN=<PAT with read:packages>   # locally; CI reads the org secret
@@ -14,9 +14,6 @@ make verify    # confirm a green baseline
 ```
 
 Your `~/.m2/settings.xml` needs a `github` server entry (`server-id: github`) with the same PAT.
-
-Until `sequeless-build` makes its first release, the parent, the reusable workflows and the
-Renovate preset cannot resolve. CI is expected to be red until then.
 
 There are no local git hooks. Conventional Commits are checked in CI, not on commit.
 
@@ -43,21 +40,8 @@ Context, Decision and Consequences. ADRs are immutable: supersede with a new one
 ## Quality gates
 
 Spotless (format), Enforcer (dependency hygiene, including the parent's Spring, Jena and Lombok
-ban on core modules), and ArchUnit (boundaries) all run in `make verify`. CodeQL and Sonar run in CI.
+ban on core modules), and ArchUnit (boundaries) all run in `make verify`. The build, CodeQL and the PR title check run in CI. In the template repo, the template smoke test also runs in CI.
 
 ## Coverage (JaCoCo) convention
 
-JaCoCo instrumentation runs on `verify`, but the line-coverage `check` (`jacoco-check`
-execution) is **off by default** (`jacoco.check.skip=true` in `pom.xml`) — this repo has
-**not yet opted in**. A project opts in once it carries settled production logic by flipping
-the properties in `pom.xml`:
-
-```xml
-<properties>
-  <jacoco.check.skip>false</jacoco.check.skip>
-  <jacoco.line.min>0.32</jacoco.line.min> <!-- measured line coverage minus ~5pp -->
-</properties>
-```
-
-Set `jacoco.line.min` from the module's actually-measured coverage (see the report under
-`filter-core/target/site/jacoco/`), and ratchet it up over time rather than guessing a threshold now.
+JaCoCo records coverage during the tests and writes a coverage report on `verify`. The `sequeless-build` parent, version 0.1.3, sets no coverage check. This repo sets no coverage check either. `verify` does not fail on coverage. Read the report in `template-core/target/site/jacoco/`.
