@@ -9,11 +9,11 @@ Library modules build with `--release 21` through the `sequeless-build` parent. 
 always 25 ([sequeless/sequeless-prototype#17](https://github.com/sequeless/sequeless-prototype/issues/17)). Maven reads the `github` package registry, so a read token is needed:
 
 ```bash
-export PACKAGES_READ_TOKEN=<PAT with read:packages>   # locally; CI reads the org secret
+export GITHUB_PACKAGES_TOKEN=<PAT with read:packages>   # locally; CI reads the org secret
 make verify    # confirm a green baseline
 ```
 
-Your `~/.m2/settings.xml` needs a `github` server entry (`server-id: github`) with the same PAT.
+Your `~/.m2/settings.xml` needs a `github` server entry (`server-id: github`). Its password line is `<password>${env.GITHUB_PACKAGES_TOKEN}</password>`.
 
 There are no local git hooks. Conventional Commits are checked in CI, not on commit.
 
