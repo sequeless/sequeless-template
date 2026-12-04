@@ -1,5 +1,7 @@
 # sequeless-template
 
+This README describes the template. When you start a new repository from it, replace this file with that repository's README, and follow [docs/agents/readme-standard.md](docs/agents/readme-standard.md).
+
 This repo is a GitHub template repository. Each new Sequeless repo starts as a copy of it. The copy gets a Maven build, CI and release workflows, and agent docs.
 
 ## Use it
@@ -32,38 +34,7 @@ To apply the `--github` settings, run the script directly. The settings are squa
 4. Commit the result. Complete `PROVENANCE.md` when you add code from another repo.
 5. Replace this README with a README for the new repo. The init script keeps this file.
 
-The diagram shows the init steps in order.
-
-```mermaid
-sequenceDiagram
-  actor User
-  participant Make as Makefile
-  participant Init as Init script
-  participant GH as GitHub
-  User->>Make: make init name=repo-name
-  Make->>Init: run with the repo name
-  Init->>Init: check the repo name
-  Init->>Init: rename placeholders in tracked files
-  Init->>Init: move module and package directories
-  Init->>Init: reset PROVENANCE.md
-  Init->>Init: delete the smoke test workflow
-  Init->>Init: remove the init target from the Makefile
-  opt --github flag, direct script run only
-    Init->>GH: squash-only merges, delete merged branches, squash commit from PR
-  end
-  Init->>Init: delete the init script
-```
-
-## Direction
-
-The issue and PR numbers below belong to this repo.
-
-- Issue #1 reported a Renovate preset error. It closed on 2026-11-01.
-- Issue #6, the Dependency Dashboard, lists two Renovate updates that await their schedule: a Node major version and a setup-node digest update.
-- Merged Renovate PRs: #7 and #8 pin dependency and action versions. #10 and #12 update Maven. #11 updates Node. #13 to #15 update three actions.
-- Released build pins: #2 pins released build workflows and parent versions. #4 moves to the released parent and workflows. #5 records the pins.
-- Init path checks: #3 fails the smoke test on placeholder workflow refs. #9 allows sentence-case commit subjects.
-- Issue #6 is the only open issue. No feature issues are open.
+[docs/diagrams.md](docs/diagrams.md) shows the init steps as a sequence diagram.
 
 ## Status
 
@@ -85,13 +56,13 @@ Prerequisites:
 - A JDK at the version in Status. The Maven wrapper (`./mvnw`) downloads Maven, so no local Maven install is needed.
 - A GitHub token with the `read:packages` scope. Maven reads the parent POM from GitHub Packages.
 
-Export the token as `PACKAGES_READ_TOKEN` before any Maven run. Add this server entry to `~/.m2/settings.xml`:
+Export the token as `GITHUB_PACKAGES_TOKEN` before any Maven run. Add this server entry to `~/.m2/settings.xml`:
 
 ```xml
 <server>
   <id>github</id>
   <username>YOUR_GITHUB_LOGIN</username>
-  <password>${env.PACKAGES_READ_TOKEN}</password>
+  <password>${env.GITHUB_PACKAGES_TOKEN}</password>
 </server>
 ```
 
@@ -107,6 +78,8 @@ If the Spotless check fails in `make verify`, run `make fmt`, then run `make ver
 
 ## Documentation
 
+- [docs/direction.md](docs/direction.md): the issues and PRs that shaped the template, and the items still open.
+- [docs/diagrams.md](docs/diagrams.md): diagrams of the init steps and of the module, parent and workflow dependencies.
 - [docs/agents/readme-standard.md](docs/agents/readme-standard.md): the layout and rules for Sequeless READMEs.
 - [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): where issues live.
 - [docs/agents/domain.md](docs/agents/domain.md): where the glossary and the ADRs live.
@@ -125,27 +98,7 @@ If the Spotless check fails in `make verify`, run `make fmt`, then run `make ver
 - `sequeless-knowledge`: created from this template.
 - `sequeless-store`: created from this template.
 
-The diagram shows the module, parent and workflow dependencies.
-
-```mermaid
-flowchart TD
-  Root["Root POM"] -->|aggregates| Core["Core module"]
-  Core -->|inherits| Parent["Parent POM sequeless-build-parent"]
-  Core -->|JDK and itself only| Jdk["JDK"]
-  Core -.->|must not use| Spring["Spring"]
-  Rules["BoundaryRulesTest"] -->|checks| Layers
-  subgraph Layers["Module layers"]
-    Api["api"]
-    Spi["spi"]
-    Internal["internal"]
-  end
-  Api -.->|must not depend on| Internal
-  Spi -.->|must not depend on| Internal
-  Ci["CI workflow"] -->|calls| Build["Reusable workflows in sequeless-build"]
-  CodeQL["CodeQL workflow"] -->|calls| Build
-  Release["Release workflow"] -->|calls| Build
-  Renovate["Renovate config"] -->|extends| Preset["Shared preset in sequeless-build"]
-```
+[docs/diagrams.md](docs/diagrams.md) shows the module, parent and workflow dependencies.
 
 ## License
 
