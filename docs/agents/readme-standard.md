@@ -6,7 +6,7 @@ Every README in the sequeless org follows this layout. Leave out a section that 
 
 1. `# <repo-name>`: the exact repository name.
 2. Summary: one to three sentences. Say what the repo is and what it does. Name the artifact type, such as a Java library, a Spring Boot starter, a GitHub template or a Jekyll site.
-3. `## Use it`: who uses the repo and how. For a published library, give one dependency snippet. Write `<version>` in the snippet and point to the Status section for the version. Leave out this section when the repo publishes nothing.
+3. `## Use it`: who uses the repo and how. For a published library, give one dependency snippet. Write `VERSION` inside the version tags, for example `<version>VERSION</version>`, so that the XML stays valid. Point to the Status section for the version. Leave out this section when the repo publishes nothing.
 4. `## Modules`: a table with the columns `Module` and `Purpose`. Link each module to its directory. Use this section only when the repo has more than one module.
 5. `## Status`: the maturity (for example, pre-1.0), where the artifacts are published and where the versions come from. Put version numbers only in this section. When the repo has `.release-please-manifest.json`, name it as the source of the versions.
 6. `## Build and test`: the prerequisites (for example, JDK 25 and the Maven wrapper), then one `bash` block. The first command builds and verifies the repo.
