@@ -38,7 +38,7 @@ cat > PROVENANCE.md <<PROV
 - Source repo, source SHA, source paths, the move: fill in when code is moved in (#23)
 - Date: $(date +%F)
 PROV
-rm -f docs/specs/stage-0-sequeless-template.md .github/workflows/template-smoke.yml
+rm -f .github/workflows/template-smoke.yml
 sed -i.bak '/^\.PHONY: init/,$d' Makefile && rm -f Makefile.bak
 
 # 4. Optional: the repo settings a template does not copy.
