@@ -1,6 +1,6 @@
 # sequeless-template
 
-This README describes the template. When you start a new repository from it, replace this file with that repository's README, and follow [docs/agents/readme-standard.md](docs/agents/readme-standard.md).
+This README describes the template. When you start a new repository from it, replace this file with that repository's README, and follow [docs/agents/readme-standard.md](https://github.com/sequeless/sequeless-home/blob/main/docs/agents/readme-standard.md).
 
 This repo is a GitHub template repository. Each new Sequeless repo starts as a copy of it. The copy gets a Maven build, CI and release workflows, and agent docs.
 
@@ -80,10 +80,10 @@ If the Spotless check fails in `make verify`, run `make fmt`, then run `make ver
 
 - [docs/direction.md](docs/direction.md): the issues and PRs that shaped the template, and the items still open.
 - [docs/diagrams.md](docs/diagrams.md): diagrams of the init steps and of the module, parent and workflow dependencies.
-- [docs/agents/readme-standard.md](docs/agents/readme-standard.md): the layout and rules for Sequeless READMEs.
-- [docs/agents/issue-tracker.md](docs/agents/issue-tracker.md): where issues live.
-- [docs/agents/domain.md](docs/agents/domain.md): where the glossary and the ADRs live.
-- [docs/agents/design-preferences.md](docs/agents/design-preferences.md): design priorities and the hexagonal pattern.
+- [docs/agents/readme-standard.md](https://github.com/sequeless/sequeless-home/blob/main/docs/agents/readme-standard.md): the layout and rules for Sequeless READMEs.
+- [docs/agents/issue-tracker.md](https://github.com/sequeless/sequeless-home/blob/main/docs/agents/issue-tracker.md): where issues live.
+- [docs/agents/domain.md](https://github.com/sequeless/sequeless-home/blob/main/docs/agents/domain.md): where the glossary and the ADRs live.
+- [docs/agents/design-preferences.md](https://github.com/sequeless/sequeless-home/blob/main/docs/agents/design-preferences.md): design priorities and the hexagonal pattern.
 - [GLOSSARY.md](GLOSSARY.md): domain terms. The template ships it empty.
 - [docs/adr/0000-record-architecture-decisions.md](docs/adr/0000-record-architecture-decisions.md): the decision record practice. Run `make new-adr title="Some decision"` to add a record.
 - [CONTRIBUTING.md](CONTRIBUTING.md): setup, workflow, commit rules and quality gates for contributors.
